@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f5f1">
+    <meta name="description" content="Чат поддержки покупателей демонстрационного магазина электроники «Вольт».">
+    <title>Чат поддержки · Вольт</title>
+    <link rel="icon" href="/static/assets/bolt.png" type="image/png">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="/" aria-label="Вольт — главная страница поддержки">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>вольт<span class="brand-period">.</span></span>
+            </a>
+            <span class="topbar-caption">Центр поддержки</span>
+            <div class="account">
+                <button id="toggle-history" class="button button-icon mobile-history" type="button"
+                        aria-label="Открыть список диалогов" aria-controls="sidebar" aria-expanded="false">
+                    <span class="icon icon-messages" aria-hidden="true"></span>
+                </button>
+                <span id="account-name" class="account-name" hidden></span>
+                <button id="account-button" class="button button-outline" type="button">
+                    <span id="account-icon" class="icon icon-user" aria-hidden="true"></span>
+                    <span id="account-label">Войти</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside id="sidebar" class="sidebar" aria-labelledby="history-heading">
+            <div class="sidebar-header">
+                <h2 id="history-heading">Диалоги</h2>
+                <button id="new-chat" type="button" class="button button-new">
+                    <span class="icon icon-plus" aria-hidden="true"></span>
+                    Новый чат
+                </button>
+            </div>
+            <nav class="history-list" aria-label="История диалогов">
+                <div id="history-empty" class="history-empty">
+                    <span class="icon icon-messages" aria-hidden="true"></span>
+                    <p id="history-placeholder">Войдите, чтобы сохранять здесь переписку.</p>
+                </div>
+                <ul id="session-list"></ul>
+            </nav>
+            <p class="privacy">
+                <span class="icon icon-lock" aria-hidden="true"></span>
+                Ваши диалоги видны только вам
+            </p>
+        </aside>
+
+        <main class="main-area">
+            <section class="hero" aria-labelledby="page-title">
+                <div class="hero-copy">
+                    <p class="hero-kicker">Магазин электроники</p>
+                    <h1 id="page-title">Поддержка покупателей</h1>
+                    <p class="hero-description">Всё о заказах, доставке и возврате техники.</p>
+                </div>
+            </section>
+
+            <section class="chat" aria-labelledby="chat-title">
+                <header class="chat-header">
+                    <span class="bot-avatar bot-avatar-main" aria-hidden="true"><span class="icon icon-bot"></span></span>
+                    <div class="chat-heading">
+                        <h2 id="chat-title">Чат с поддержкой</h2>
+                        <p class="online">Бот онлайн</p>
+                    </div>
+                    <button id="clear-chat" class="button button-clear" type="button" aria-label="Очистить чат" disabled>
+                        <span class="icon icon-trash" aria-hidden="true"></span>
+                        <span class="clear-label">Очистить чат</span>
+                    </button>
+                </header>
+                <div id="chat-scroll" class="chat-scroll" role="region" aria-label="Сообщения" tabindex="0">
+                    <div id="transcript" role="log" aria-label="История переписки" aria-live="polite"></div>
+                    <div id="suggestions" class="suggestions">
+                        <p>Частые вопросы</p>
+                        <div class="suggestion-list">
+                            <button class="button suggestion" type="button" data-question="Где мой заказ?">
+                                <span class="icon icon-package" aria-hidden="true"></span>Где мой заказ?
+                            </button>
+                            <button class="button suggestion" type="button" data-question="Какие есть способы доставки?">
+                                <span class="icon icon-truck" aria-hidden="true"></span>Доставка
+                            </button>
+                            <button class="button suggestion" type="button" data-question="Как оформить возврат?">
+                                <span class="icon icon-return" aria-hidden="true"></span>Возврат
+                            </button>
+                            <button class="button suggestion" type="button" data-question="Как действует гарантия?">
+                                <span class="icon icon-shield" aria-hidden="true"></span>Гарантия
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <footer class="chat-footer">
+                    <p id="chat-feedback" class="feedback" role="status" hidden></p>
+                    <form id="composer" class="composer">
+                        <label class="visually-hidden" for="message-input">Сообщение</label>
+                        <textarea id="message-input" rows="1" maxlength="1000" required
+                                  aria-describedby="composer-hint" placeholder="Напишите сообщение…"></textarea>
+                        <button id="send-button" class="button button-send" type="submit" aria-label="Отправить сообщение" disabled>
+                            <span class="icon icon-send" aria-hidden="true"></span>
+                        </button>
+                    </form>
+                    <p id="composer-hint" class="composer-hint"><kbd>Enter</kbd> — отправить <span aria-hidden="true">·</span> <kbd>Shift + Enter</kbd> — новая строка</p>
+                </footer>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="auth-dialog" aria-labelledby="auth-title">
+        <button id="close-auth" class="button button-icon close-dialog" type="button" aria-label="Закрыть">
+            <span class="icon icon-close" aria-hidden="true"></span>
+        </button>
+        <span class="dialog-icon" aria-hidden="true"><span class="icon icon-user"></span></span>
+        <h2 id="auth-title">Войти в аккаунт</h2>
+        <p id="auth-intro" class="dialog-description">Войдите, чтобы писать боту и сохранять диалоги.</p>
+        <form id="auth-form">
+            <label for="username">Логин</label>
+            <input id="username" name="username" autocomplete="username" required minlength="3" maxlength="32"
+                   pattern="[A-Za-z0-9_]+" aria-describedby="username-hint" autofocus>
+            <p id="username-hint" class="field-hint">Латинские буквы, цифры или подчёркивание.</p>
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" required minlength="8" maxlength="128"
+                   autocomplete="current-password" aria-describedby="password-hint">
+            <p id="password-hint" class="field-hint" hidden>От 8 до 128 символов.</p>
+            <p id="auth-feedback" class="feedback" role="alert" hidden></p>
+            <button id="auth-submit" class="button button-primary" type="submit">Войти</button>
+        </form>
+        <p class="auth-switch"><span id="auth-switch-prompt">Впервые здесь?</span>
+            <button id="auth-switch" class="text-button" type="button">Создать аккаунт</button>
+        </p>
+    </dialog>
+
+    <dialog id="clear-dialog" aria-labelledby="clear-title">
+        <span class="dialog-icon" aria-hidden="true"><span class="icon icon-trash"></span></span>
+        <h2 id="clear-title">Очистить чат?</h2>
+        <p class="dialog-description">Все сообщения в этом диалоге будут удалены.</p>
+        <form method="dialog" class="dialog-actions">
+            <button class="button button-outline" value="cancel" autofocus>Отмена</button>
+            <button class="button button-danger" value="clear">Очистить</button>
+        </form>
+    </dialog>
+
+    <template id="bot-avatar-template">
+        <span class="bot-avatar" aria-hidden="true"><span class="icon icon-bot"></span></span>
+    </template>
+    <template id="typing-template">
+        <div class="message message-bot typing" role="status">
+            <span class="bot-avatar" aria-hidden="true"><span class="icon icon-bot"></span></span>
+            <div class="message-bubble">
+                <span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Бот печатает</span>
+            </div>
+        </div>
+    </template>
+</body>
+</html>
