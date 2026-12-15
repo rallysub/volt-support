@@ -130,3 +130,4 @@ curl "http://127.0.0.1:8000/chat/history/$VOLT_SESSION" \
 - Swagger UI работает с локальными файлами. Лицензия Apache 2.0 находится в `frontend/vendor/swagger/LICENSE`. [Документация FastAPI](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/)
 - Manrope используется по SIL Open Font License. Текст лицензии лежит в `frontend/assets/manrope-OFL.txt`.
 - Для баннера использована сгенерированная иллюстрация наушников `frontend/assets/headphones.webp`. Запрос описывал зелёные наушники на тёмно-зелёном студийном фоне, свободное место слева и отсутствие текста и логотипов.
+- Генерация была запрошена у GPT
